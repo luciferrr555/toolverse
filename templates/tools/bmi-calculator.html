@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>⚖️ BMI Calculator</h1>
+        <p>Check your Body Mass Index instantly. Enter your height and weight to know your health status.</p>
+    </div>
+    <div class="glass-card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group"><label>Height (cm)</label><input type="number" id="bmiHeight" placeholder="170" min="50" max="300"></div>
+            <div class="form-group"><label>Weight (kg)</label><input type="number" id="bmiWeight" placeholder="70" min="10" max="500"></div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="calcBMI()"><i class="fas fa-calculator"></i> Calculate BMI</button>
+        <div id="bmiResult" style="display:none;">
+            <div class="bmi-meter"><div class="bmi-marker" id="bmiMarker"></div></div>
+            <div class="stat-grid">
+                <div class="stat-item"><span class="stat-value" id="bmiValue">—</span><span class="stat-label">Your BMI</span></div>
+                <div class="stat-item"><span class="stat-value" id="bmiStatus">—</span><span class="stat-label">Status</span></div>
+                <div class="stat-item"><span class="stat-value" id="bmiIdeal">—</span><span class="stat-label">Healthy Range</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="glass-card">
+        <h2 style="font-size:1.1rem;margin-bottom:0.75rem;">📊 BMI Categories</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:2;">
+            <strong style="color:#3b82f6;">Underweight:</strong> BMI less than 18.5<br>
+            <strong style="color:#22c55e;">Normal weight:</strong> BMI 18.5 – 24.9<br>
+            <strong style="color:#f59e0b;">Overweight:</strong> BMI 25.0 – 29.9<br>
+            <strong style="color:#ef4444;">Obese:</strong> BMI 30.0 or higher
+        </p>
+    </div>
+</div>
+<script>
+function calcBMI() {
+    const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+    const w = parseFloat(document.getElementById('bmiWeight').value);
+    if(!h || !w) return alert('Enter height and weight');
+    const bmi = (w / (h * h)).toFixed(1);
+    let status = '', color = '';
+    if(bmi < 18.5) { status = 'Underweight'; color = '#3b82f6'; }
+    else if(bmi < 25) { status = 'Normal'; color = '#22c55e'; }
+    else if(bmi < 30) { status = 'Overweight'; color = '#f59e0b'; }
+    else { status = 'Obese'; color = '#ef4444'; }
+
+    document.getElementById('bmiValue').textContent = bmi;
+    document.getElementById('bmiValue').style.color = color;
+    document.getElementById('bmiStatus').textContent = status;
+    document.getElementById('bmiStatus').style.color = color;
+    const idealMin = (18.5 * h * h).toFixed(0);
+    const idealMax = (24.9 * h * h).toFixed(0);
+    document.getElementById('bmiIdeal').textContent = `${idealMin}–${idealMax} kg`;
+    const pos = Math.min(Math.max(((bmi - 12) / 30) * 100, 2), 98);
+    document.getElementById('bmiMarker').style.left = pos + '%';
+    document.getElementById('bmiResult').style.display = 'block';
+}
+</script>
+{% endblock %}

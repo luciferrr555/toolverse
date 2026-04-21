@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>🎂 Age Calculator</h1>
+        <p>Calculate your exact age in years, months, days, hours, and minutes. Enter your date of birth below.</p>
+    </div>
+
+    <div class="glass-card">
+        <div class="form-group">
+            <label for="dob">Your Date of Birth</label>
+            <input type="date" id="dob" max="">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="calcAge()">
+            <i class="fas fa-calculator"></i> Calculate My Age
+        </button>
+        <div id="ageResult" style="display:none;">
+            <div class="stat-grid" id="ageStats"></div>
+            <div class="result-box" style="margin-top:1rem;">
+                <div class="result-label">Summary</div>
+                <p id="ageSummary" style="color:var(--text-primary);font-size:1rem;"></p>
+                <button class="copy-btn" onclick="copyText(document.getElementById('ageSummary').textContent, this)">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h2 style="font-size:1.1rem;margin-bottom:0.75rem;">📋 How to Use</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.8;">
+            1. Select your date of birth using the date picker above.<br>
+            2. Click "Calculate My Age" to see your exact age.<br>
+            3. View your age in years, months, days, hours, and minutes.<br>
+            4. Copy the result to share with friends.
+        </p>
+    </div>
+</div>
+
+<script>
+document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+
+function calcAge() {
+    const dob = new Date(document.getElementById('dob').value);
+    if(isNaN(dob.getTime())) return alert('Please select your date of birth');
+    const now = new Date();
+    const diff = now - dob;
+
+    let years = now.getFullYear() - dob.getFullYear();
+    let months = now.getMonth() - dob.getMonth();
+    let days = now.getDate() - dob.getDate();
+    if(days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if(months < 0) { years--; months += 12; }
+
+    const totalDays = Math.floor(diff / 86400000);
+    const totalHours = Math.floor(diff / 3600000);
+    const totalMinutes = Math.floor(diff / 60000);
+    const totalWeeks = Math.floor(totalDays / 7);
+
+    const nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+    if(nextBday <= now) nextBday.setFullYear(nextBday.getFullYear() + 1);
+    const daysToNext = Math.ceil((nextBday - now) / 86400000);
+
+    document.getElementById('ageStats').innerHTML = `
+        <div class="stat-item"><span class="stat-value">${years}</span><span class="stat-label">Years</span></div>
+        <div class="stat-item"><span class="stat-value">${months}</span><span class="stat-label">Months</span></div>
+        <div class="stat-item"><span class="stat-value">${days}</span><span class="stat-label">Days</span></div>
+        <div class="stat-item"><span class="stat-value">${totalWeeks.toLocaleString()}</span><span class="stat-label">Total Weeks</span></div>
+        <div class="stat-item"><span class="stat-value">${totalDays.toLocaleString()}</span><span class="stat-label">Total Days</span></div>
+        <div class="stat-item"><span class="stat-value">${totalHours.toLocaleString()}</span><span class="stat-label">Total Hours</span></div>
+        <div class="stat-item"><span class="stat-value">${totalMinutes.toLocaleString()}</span><span class="stat-label">Total Minutes</span></div>
+        <div class="stat-item"><span class="stat-value">${daysToNext}</span><span class="stat-label">Days to Birthday</span></div>
+    `;
+    document.getElementById('ageSummary').textContent =
+        `You are ${years} years, ${months} months, and ${days} days old. That's ${totalDays.toLocaleString()} days or ${totalHours.toLocaleString()} hours! Your next birthday is in ${daysToNext} days.`;
+    document.getElementById('ageResult').style.display = 'block';
+}
+</script>
+{% endblock %}

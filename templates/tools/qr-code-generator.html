@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+{% block extra_head %}<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>📱 QR Code Generator</h1>
+        <p>Generate free QR codes for any URL, text, or data. Download as PNG instantly.</p>
+    </div>
+    <div class="glass-card">
+        <div class="form-group">
+            <label for="qrInput">Enter URL or Text</label>
+            <input type="text" id="qrInput" placeholder="https://example.com or any text...">
+        </div>
+        <div class="form-group">
+            <label>Size: <span id="qrSizeVal">256</span>px</label>
+            <input type="range" id="qrSize" min="128" max="512" value="256" step="64" oninput="document.getElementById('qrSizeVal').textContent=this.value">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="genQR()"><i class="fas fa-qrcode"></i> Generate QR Code</button>
+        <div style="text-align:center;margin-top:1.5rem;">
+            <canvas id="qrCanvas" style="display:none;border-radius:8px;"></canvas>
+        </div>
+        <div class="btn-row" id="qrActions" style="display:none;justify-content:center;">
+            <button class="btn btn-success" onclick="downloadQR()"><i class="fas fa-download"></i> Download PNG</button>
+        </div>
+    </div>
+</div>
+<script>
+function genQR() {
+    const text = document.getElementById('qrInput').value.trim();
+    if(!text) return alert('Please enter a URL or text');
+    const size = parseInt(document.getElementById('qrSize').value);
+    const canvas = document.getElementById('qrCanvas');
+    QRCode.toCanvas(canvas, text, {width: size, margin: 2, color: {dark:'#000', light:'#fff'}}, function(err) {
+        if(err) { alert('Error generating QR code'); return; }
+        canvas.style.display = 'block';
+        document.getElementById('qrActions').style.display = 'flex';
+    });
+}
+function downloadQR() {
+    const canvas = document.getElementById('qrCanvas');
+    const link = document.createElement('a');
+    link.download = 'qrcode-toolverse.png';
+    link.href = canvas.toDataURL();
+    link.click();
+}
+</script>
+{% endblock %}

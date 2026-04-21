@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>🔣 Base64 Encoder / Decoder</h1>
+        <p>Encode text to Base64 or decode Base64 to text instantly. Supports UTF-8.</p>
+    </div>
+    <div class="glass-card">
+        <div class="form-group"><label>Input</label><textarea id="b64Input" rows="5" placeholder="Enter text to encode or Base64 to decode..."></textarea></div>
+        <div class="btn-row">
+            <button class="btn btn-primary" onclick="b64Encode()"><i class="fas fa-lock"></i> Encode</button>
+            <button class="btn btn-secondary" onclick="b64Decode()"><i class="fas fa-unlock"></i> Decode</button>
+        </div>
+        <div class="result-box">
+            <div class="result-label" id="b64Label">Result</div>
+            <pre id="b64Output"></pre>
+            <button class="copy-btn" onclick="copyText(document.getElementById('b64Output').textContent, this)">Copy</button>
+        </div>
+    </div>
+</div>
+<script>
+function b64Encode(){const t=document.getElementById('b64Input').value;try{document.getElementById('b64Output').textContent=btoa(unescape(encodeURIComponent(t)));document.getElementById('b64Label').textContent='Encoded Base64';}catch(e){document.getElementById('b64Output').textContent='Error: '+e.message;}}
+function b64Decode(){const t=document.getElementById('b64Input').value;try{document.getElementById('b64Output').textContent=decodeURIComponent(escape(atob(t)));document.getElementById('b64Label').textContent='Decoded Text';}catch(e){document.getElementById('b64Output').textContent='Error: Invalid Base64 string';}}
+</script>
+{% endblock %}

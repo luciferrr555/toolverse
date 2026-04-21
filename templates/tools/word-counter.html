@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>📝 Word Counter</h1>
+        <p>Count words, characters, sentences, paragraphs, and estimate reading time. Perfect for essays, articles & social media.</p>
+    </div>
+    <div class="glass-card">
+        <div class="form-group">
+            <label for="wcInput">Paste or type your text</label>
+            <textarea id="wcInput" rows="8" placeholder="Start typing or paste your text here..." oninput="countWords()"></textarea>
+        </div>
+        <div class="stat-grid">
+            <div class="stat-item"><span class="stat-value" id="wcWords">0</span><span class="stat-label">Words</span></div>
+            <div class="stat-item"><span class="stat-value" id="wcChars">0</span><span class="stat-label">Characters</span></div>
+            <div class="stat-item"><span class="stat-value" id="wcCharsNS">0</span><span class="stat-label">No Spaces</span></div>
+            <div class="stat-item"><span class="stat-value" id="wcSentences">0</span><span class="stat-label">Sentences</span></div>
+            <div class="stat-item"><span class="stat-value" id="wcParagraphs">0</span><span class="stat-label">Paragraphs</span></div>
+            <div class="stat-item"><span class="stat-value" id="wcReadTime">0</span><span class="stat-label">Read Time</span></div>
+        </div>
+    </div>
+</div>
+<script>
+function countWords() {
+    const text = document.getElementById('wcInput').value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const chars = text.length;
+    const charsNS = text.replace(/\s/g,'').length;
+    const sentences = text.split(/[.!?]+/).filter(s=>s.trim()).length;
+    const paragraphs = text.split(/\n\n+/).filter(p=>p.trim()).length;
+    const readMin = Math.ceil(words / 200);
+    document.getElementById('wcWords').textContent = words.toLocaleString();
+    document.getElementById('wcChars').textContent = chars.toLocaleString();
+    document.getElementById('wcCharsNS').textContent = charsNS.toLocaleString();
+    document.getElementById('wcSentences').textContent = sentences;
+    document.getElementById('wcParagraphs').textContent = paragraphs || (text.trim() ? 1 : 0);
+    document.getElementById('wcReadTime').textContent = readMin + ' min';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>Aa Text Case Converter</h1>
+        <p>Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, and more instantly.</p>
+    </div>
+    <div class="glass-card">
+        <div class="form-group"><label>Enter Your Text</label><textarea id="caseInput" rows="5" placeholder="Type or paste text here..." oninput="convertAll()"></textarea></div>
+        <div class="btn-row" style="flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="setCase('upper')">UPPERCASE</button>
+            <button class="btn btn-secondary btn-sm" onclick="setCase('lower')">lowercase</button>
+            <button class="btn btn-secondary btn-sm" onclick="setCase('title')">Title Case</button>
+            <button class="btn btn-secondary btn-sm" onclick="setCase('sentence')">Sentence case</button>
+            <button class="btn btn-secondary btn-sm" onclick="setCase('camel')">camelCase</button>
+            <button class="btn btn-secondary btn-sm" onclick="setCase('snake')">snake_case</button>
+            <button class="btn btn-secondary btn-sm" onclick="setCase('kebab')">kebab-case</button>
+            <button class="btn btn-secondary btn-sm" onclick="setCase('toggle')">tOGGLE</button>
+        </div>
+        <div class="result-box">
+            <div class="result-label" id="caseLabel">Result</div>
+            <pre id="caseOutput" style="white-space:pre-wrap;font-family:var(--font);"></pre>
+            <button class="copy-btn" onclick="copyText(document.getElementById('caseOutput').textContent, this)">Copy</button>
+        </div>
+    </div>
+</div>
+<script>
+function setCase(type) {
+    const t = document.getElementById('caseInput').value;
+    let r = '';
+    switch(type) {
+        case 'upper': r = t.toUpperCase(); break;
+        case 'lower': r = t.toLowerCase(); break;
+        case 'title': r = t.replace(/\w\S*/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase()); break;
+        case 'sentence': r = t.toLowerCase().replace(/(^\s*|[.!?]\s+)(\w)/g, (m,p,c) => p + c.toUpperCase()); break;
+        case 'camel': r = t.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m,c) => c.toUpperCase()); break;
+        case 'snake': r = t.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, ''); break;
+        case 'kebab': r = t.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''); break;
+        case 'toggle': r = t.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join(''); break;
+    }
+    document.getElementById('caseOutput').textContent = r;
+    document.getElementById('caseLabel').textContent = type.charAt(0).toUpperCase() + type.slice(1) + ' Case';
+}
+</script>
+{% endblock %}

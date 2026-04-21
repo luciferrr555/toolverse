@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}ToolVerse — Free Online Tools | Calculators, Generators, Converters{% endblock %}
+{% block description %}100% free online tools — Age Calculator, QR Code Generator, Word Counter, JSON Formatter, Password Generator, BMI Calculator and more. No signup needed.{% endblock %}
+{% block keywords %}free online tools, age calculator, word counter, qr code generator, json formatter, password generator, bmi calculator, online calculator{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Free Online <span class="gradient-text">Tools</span> for Everyone</h1>
+        <p>Calculators, generators, converters & developer tools — all free, fast, and private. No signup required.</p>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="toolSearch" placeholder="Search tools... (e.g. word counter, json, qr code)" oninput="filterTools(this.value)">
+        </div>
+        <div class="hero-stats">
+            <div><strong>{{ tools|length }}</strong>Tools</div>
+            <div><strong>{{ categories|length }}</strong>Categories</div>
+            <div><strong>100%</strong>Free</div>
+        </div>
+    </div>
+</section>
+
+<!-- AdSense Banner -->
+<div class="container" style="margin:0 auto 2rem;text-align:center;">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6374993410065073" data-ad-slot="auto" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<section class="container">
+    <div class="category-tabs" id="categoryTabs">
+        <button class="cat-tab active" onclick="filterCategory('all')">All Tools</button>
+        {% for cat in categories %}
+        <button class="cat-tab" onclick="filterCategory('{{ cat }}')">{{ cat }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="tool-grid" id="toolGrid">
+        {% for tool in tools %}
+        <a href="/{{ tool.slug }}" class="tool-card" data-name="{{ tool.name|lower }}" data-category="{{ tool.category }}" style="--tool-color: {{ tool.color }};">
+            <div class="tool-icon">{{ tool.icon }}</div>
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.description[:80] }}...</p>
+            <span class="tool-badge">{{ tool.category }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+function filterTools(query) {
+    query = query.toLowerCase();
+    document.querySelectorAll('.tool-card').forEach(card => {
+        card.style.display = card.dataset.name.includes(query) ? '' : 'none';
+    });
+}
+function filterCategory(cat) {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.tool-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

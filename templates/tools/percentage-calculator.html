@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>% Percentage Calculator</h1>
+        <p>Calculate percentages instantly — what is X% of Y, percentage increase/decrease, and more.</p>
+    </div>
+    <div class="glass-card">
+        <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--accent-light);">What is X% of Y?</h3>
+        <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+            <span style="color:var(--text-secondary);">What is</span>
+            <input type="number" id="pct1" placeholder="25" style="width:100px;">
+            <span style="color:var(--text-secondary);">% of</span>
+            <input type="number" id="pct2" placeholder="200" style="width:120px;">
+            <button class="btn btn-primary btn-sm" onclick="calc1()">=</button>
+            <strong id="pctR1" style="font-size:1.3rem;color:var(--accent-light);">?</strong>
+        </div>
+    </div>
+    <div class="glass-card">
+        <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--accent-light);">X is what % of Y?</h3>
+        <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+            <input type="number" id="pct3" placeholder="50" style="width:100px;">
+            <span style="color:var(--text-secondary);">is what % of</span>
+            <input type="number" id="pct4" placeholder="200" style="width:120px;">
+            <button class="btn btn-primary btn-sm" onclick="calc2()">=</button>
+            <strong id="pctR2" style="font-size:1.3rem;color:var(--accent-light);">?</strong>
+        </div>
+    </div>
+    <div class="glass-card">
+        <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--accent-light);">Percentage Increase / Decrease</h3>
+        <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+            <span style="color:var(--text-secondary);">From</span>
+            <input type="number" id="pct5" placeholder="100" style="width:100px;">
+            <span style="color:var(--text-secondary);">to</span>
+            <input type="number" id="pct6" placeholder="150" style="width:100px;">
+            <button class="btn btn-primary btn-sm" onclick="calc3()">=</button>
+            <strong id="pctR3" style="font-size:1.3rem;color:var(--accent-light);">?</strong>
+        </div>
+    </div>
+</div>
+<script>
+function calc1(){const a=parseFloat(document.getElementById('pct1').value),b=parseFloat(document.getElementById('pct2').value);document.getElementById('pctR1').textContent=isNaN(a)||isNaN(b)?'?':((a/100)*b).toFixed(2);}
+function calc2(){const a=parseFloat(document.getElementById('pct3').value),b=parseFloat(document.getElementById('pct4').value);document.getElementById('pctR2').textContent=isNaN(a)||isNaN(b)?'?':((a/b)*100).toFixed(2)+'%';}
+function calc3(){const a=parseFloat(document.getElementById('pct5').value),b=parseFloat(document.getElementById('pct6').value);if(isNaN(a)||isNaN(b)||a===0){document.getElementById('pctR3').textContent='?';return;}const r=((b-a)/a*100).toFixed(2);document.getElementById('pctR3').textContent=(r>=0?'+':'')+r+'%';}
+</script>
+{% endblock %}

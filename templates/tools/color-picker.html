@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block canonical %}https://toolverse.onrender.com/{{ tool.slug }}{% endblock %}
+
+{% block content %}
+<div class="tool-page">
+    <div class="tool-page-header">
+        <h1>🎨 Color Picker</h1>
+        <p>Pick any color and get HEX, RGB, and HSL codes instantly. Perfect for designers and developers.</p>
+    </div>
+    <div class="glass-card">
+        <div class="form-group">
+            <label>Pick a Color</label>
+            <input type="color" id="colorInput" value="#8b5cf6" style="width:100%;height:60px;border:none;border-radius:var(--radius-sm);cursor:pointer;" oninput="updateColor()">
+        </div>
+        <div class="color-display" id="colorDisplay" style="background:#8b5cf6;"></div>
+        <div class="color-codes">
+            <div class="color-code-item"><small>HEX</small><strong id="hexCode">#8B5CF6</strong></div>
+            <div class="color-code-item"><small>RGB</small><strong id="rgbCode">rgb(139, 92, 246)</strong></div>
+            <div class="color-code-item"><small>HSL</small><strong id="hslCode">hsl(258, 90%, 66%)</strong></div>
+        </div>
+        <div class="btn-row" style="justify-content:center;">
+            <button class="btn btn-sm btn-secondary" onclick="copyText(document.getElementById('hexCode').textContent, this)">Copy HEX</button>
+            <button class="btn btn-sm btn-secondary" onclick="copyText(document.getElementById('rgbCode').textContent, this)">Copy RGB</button>
+            <button class="btn btn-sm btn-secondary" onclick="copyText(document.getElementById('hslCode').textContent, this)">Copy HSL</button>
+        </div>
+    </div>
+</div>
+<script>
+function updateColor() {
+    const hex = document.getElementById('colorInput').value;
+    document.getElementById('colorDisplay').style.background = hex;
+    document.getElementById('hexCode').textContent = hex.toUpperCase();
+    const r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16);
+    document.getElementById('rgbCode').textContent = `rgb(${r}, ${g}, ${b})`;
+    const rr=r/255, gg=g/255, bb=b/255;
+    const max=Math.max(rr,gg,bb), min=Math.min(rr,gg,bb), l=(max+min)/2;
+    let h=0, s=0;
+    if(max!==min){ const d=max-min; s=l>0.5?d/(2-max-min):d/(max+min);
+        if(max===rr) h=((gg-bb)/d+(gg<bb?6:0))/6;
+        else if(max===gg) h=((bb-rr)/d+2)/6;
+        else h=((rr-gg)/d+4)/6;
+    }
+    document.getElementById('hslCode').textContent = `hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
+}
+</script>
+{% endblock %}

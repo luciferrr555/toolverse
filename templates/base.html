@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ToolVerse — Free Online Tools{% endblock %}</title>
+    <meta name="description" content="{% block description %}Free online tools — calculators, generators, converters, and developer utilities. No signup required.{% endblock %}">
+    <meta name="keywords" content="{% block keywords %}free online tools, calculator, generator, converter, developer tools{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}ToolVerse — Free Online Tools{% endblock %}">
+    <meta property="og:description" content="Free online tools for everyone. Calculators, generators, converters & more.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{% block canonical %}https://toolverse.onrender.com/{% endblock %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6374993410065073" crossorigin="anonymous"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <span class="brand-icon">🛠️</span>
+            <span class="gradient-text">ToolVerse</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+            <a href="/word-counter" class="nav-link">Word Counter</a>
+            <a href="/json-formatter" class="nav-link">JSON Formatter</a>
+            <a href="/password-generator" class="nav-link">Password Gen</a>
+            <a href="/age-calculator" class="nav-link">Age Calculator</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- AdSense Footer -->
+<div class="container" style="margin:1.5rem auto;text-align:center;">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6374993410065073" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<footer class="footer">
+    <p>&copy; 2026 ToolVerse. Free online tools for everyone.</p>
+    <div class="footer-links">
+        {% for t in tools[:6] %}
+        <a href="/{{ t.slug }}">{{ t.name }}</a>
+        {% endfor %}
+    </div>
+</footer>
+
+<script>
+function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = 'Copied!';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+        if(btn) { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1500); }
+    });
+}
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
